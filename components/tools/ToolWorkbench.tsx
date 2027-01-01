@@ -1,5 +1,5 @@
 'use client';
-import React,{useState} from 'react';
+import React,{useState,useId,useRef} from 'react';
 import {zipSync,strToU8} from 'fflate';
 import {type ToolId,type ToolData,type DecisionInput,type Idea,type Skill,type Builder,type Testing,type TestCase} from '../../core/contracts/v1';
 import {makeDocument,parseDocument,validateData} from '../../core/validators/contracts';
@@ -32,7 +32,7 @@ export function ToolWorkbench({id,controlledData,onDataChange}:{id:ToolId;contro
  const [localData,setLocalData]=useState<ToolData[ToolId]>(()=>structuredClone(initial[id]));
  const data=controlledData??localData;
  function setData(next:ToolData[ToolId]|((prev:ToolData[ToolId])=>ToolData[ToolId])){if(onDataChange)onDataChange(typeof next==='function'?next(data):next);else setLocalData(next);}
- const [message,setMessage]=useState(''); const [importText,setImportText]=useState('');
+ const instance=useId(); const inputsRef=useRef<HTMLElement>(null),resultRef=useRef<HTMLElement>(null); const [message,setMessage]=useState(''); const [importText,setImportText]=useState('');
  const validation=validateData(id,data); let output='',error='',files:Record<string,string>|undefined;
  if(validation.valid){try{
   if(id==='plugin-idea-validator'){const result=assessIdea(data as Idea);output='# Idea assessment\n\n'+result.scope+'\n\nScore: '+result.score+'/100\n\n'+result.factors.map(f=>'- '+f.label+': '+f.points+' points. '+f.reason).join('\n')+'\n\nBlockers\n'+(result.blockers.join('\n')||'None identified')+'\n\nImprovements\n'+(result.improvements.join('\n')||'None identified');}
@@ -47,18 +47,18 @@ export function ToolWorkbench({id,controlledData,onDataChange}:{id:ToolId;contro
  function update(key:string,v:unknown){setData(prev=>({...prev,[key]:v}));setMessage('');}
  function importDocument(s:string){try{const parsed=parseDocument(s,id);setData(parsed.data);setMessage('JSON imported.');}catch(e){setMessage(e instanceof Error?e.message:'Import failed.');}}
  async function copy(){try{await navigator.clipboard.writeText(output);setMessage('Output copied.');}catch{setMessage('Clipboard unavailable. Select and copy the output preview.');}}
- return <div className="tool-grid workbench"><section className="pane"><div className="pane-head"><div className="eyebrow">01 / Configuration</div><h2>Workflow inputs</h2><p className="muted">Examples are editable. Processing stays in this browser.</p></div>
- {id==='plugin-testing-lab'?<CaseEditor cases={(data as Testing).cases} change={cases=>{setData({cases});setMessage('');}}/>:<Fields defs={fields[id]} value={data} change={update}/>}
- {id==='interactive-plugin-builder'&&<><h3>Integration requirements</h3><Fields prefix="integration-" defs={decisionFields} value={(data as Builder).integration} change={(k,v)=>update('integration',{...(data as Builder).integration,[k]:v})}/></>}
+ return <div className="pl-workbench-frame"><nav className="pl-workbench-nav" aria-label="Workbench navigation"><span className="pl-workbench-state"><i data-valid={validation.valid&&!error?'true':'false'}/>{validation.valid&&!error?'Output ready':'Inputs need attention'}</span><div className="actions"><button type="button" className="btn" onClick={()=>{inputsRef.current?.scrollIntoView({block:'start'});inputsRef.current?.focus({preventScroll:true});}}>Edit inputs</button><button type="button" className="btn" onClick={()=>{resultRef.current?.scrollIntoView({block:'start'});resultRef.current?.focus({preventScroll:true});}}>View output ↓</button>{!onDataChange&&<button type="button" className="btn" onClick={()=>{if(window.confirm('Restore the example inputs?')){setData(structuredClone(initial[id]));setMessage('Example restored.');}}}>Restore example</button>}</div></nav><div className="tool-grid workbench"><section className="pane" ref={inputsRef} tabIndex={-1} aria-labelledby={instance+'-inputs'}><div className="pane-head"><div className="eyebrow">01 / Configuration</div><h2 id={instance+'-inputs'}>Workflow inputs</h2><p className="muted">Examples are editable. Processing stays in this browser.</p></div>
+ {id==='plugin-testing-lab'?<CaseEditor cases={(data as Testing).cases} change={cases=>{setData({cases});setMessage('');}}/>:<Fields prefix={instance+'-'} defs={fields[id]} value={data} change={update}/>}
+ {id==='interactive-plugin-builder'&&<><h3>Integration requirements</h3><Fields prefix={instance+'-integration-'} defs={decisionFields} value={(data as Builder).integration} change={(k,v)=>update('integration',{...(data as Builder).integration,[k]:v})}/></>}
  <details><summary>Import or export JSON</summary><div className="stack"><label className="field">Choose JSON file<input type="file" accept=".json,application/json" onChange={async e=>{const f=e.target.files?.[0];if(!f)return;if(f.size>256000){setMessage('Document exceeds the 256 KB limit.');return;}try{importDocument(await f.text());}catch{setMessage('Unable to read file.');}e.target.value='';}}/></label>
  <label className="field">JSON document<textarea rows={5} value={importText} onChange={e=>setImportText(e.target.value)} maxLength={256001}/></label>
  <button className="btn" onClick={()=>importDocument(importText)}>Import JSON text</button>
  <button className="btn" disabled={!validation.valid} onClick={()=>download(id+'.json',JSON.stringify(makeDocument(id,data),null,2),'application/json')}>Export JSON</button></div></details>
- </section><section className="pane inspector"><div className="pane-head"><div className="eyebrow">02 / Live output</div><h2>{id==='interactive-plugin-builder'?'Development package':'Result preview'}</h2></div>
+ </section><section className="pane inspector" ref={resultRef} tabIndex={-1} aria-labelledby={instance+'-output'}><div className="pane-head"><div className="eyebrow">02 / Live output</div><h2 id={instance+'-output'}>{id==='interactive-plugin-builder'?'Development package':'Result preview'}</h2></div>
  {id==='interactive-plugin-builder'&&<p className="notice">Development starter package. Installation and platform approval are not guaranteed.</p>}
  {id==='plugin-testing-lab'&&<p className="notice">Record observed behavior manually. Structural checks only inspect JSON. No plugin or AI model is executed.</p>}
  {validation.valid&&<ResultVisual id={id} data={data}/>}
- {error?<div role="alert" className="notice">{error}</div>:<><pre className="preview" tabIndex={0}>{output}</pre><div className="actions"><button className="btn" onClick={copy}>Copy output</button><button className="btn primary" onClick={()=>{if(files){const entries=Object.fromEntries(Object.entries(files).map(([name,body])=>[name,strToU8(body)]));download('partnerlab-starter.zip',zipSync(entries),'application/zip');}else download(id==='skill-md-generator'?'SKILL.md':id+'.md',output,'text/markdown');}}>Download {files?'ZIP':'Markdown'}</button></div></>}
- <p role="status" aria-live="polite">{message}</p></section></div>;
+ {error?<div role="alert" className="notice">{error}</div>:<><div className="pl-output-document"><div className="pl-document-bar"><span>{files?'PACKAGE CONTENTS':'OUTPUT DOCUMENT'}</span><span>{output.trim()?output.trim().split(/\s+/).length:0} words</span></div><pre className="preview" tabIndex={0}>{output}</pre></div><div className="actions"><button className="btn" onClick={copy}>Copy output</button><button className="btn primary" onClick={()=>{if(files){const entries=Object.fromEntries(Object.entries(files).map(([name,body])=>[name,strToU8(body)]));download('partnerlab-starter.zip',zipSync(entries),'application/zip');}else download(id==='skill-md-generator'?'SKILL.md':id+'.md',output,'text/markdown');}}>Download {files?'ZIP':'Markdown'}</button></div></>}
+ <p role="status" aria-live="polite">{message}</p></section></div></div>;
 }
 
