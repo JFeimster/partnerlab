@@ -22,5 +22,38 @@
     "type": "Community",
     "title": "AI Lab community",
     "url": "https://www.distilledfunding.com/go/ai-lab"
+  },
+  {
+    "id": "rg-agent-library",
+    "type": "Repository",
+    "title": "AI Agent Library",
+    "url": "https://github.com/JFeimster/ai-agent-library",
+    "sourceId": "repo-ai-agent-library",
+    "source": "ResourceGrid",
+    "sourceCommit": "7dd4a57079eb648f637da1c5f332fb392d82c82e",
+    "sourcePath": "registries/resources/repositories.json",
+    "verification": "Canonical registry record and public GitHub repository metadata verified"
+  },
+  {
+    "id": "rg-brokerflow",
+    "type": "Repository",
+    "title": "BrokerFlow AI",
+    "url": "https://github.com/JFeimster/brokerflow-ai",
+    "sourceId": "repo-brokerflow-ai",
+    "source": "ResourceGrid",
+    "sourceCommit": "7dd4a57079eb648f637da1c5f332fb392d82c82e",
+    "sourcePath": "registries/resources/repositories.json",
+    "verification": "Canonical registry record and public GitHub repository metadata verified"
+  },
+  {
+    "id": "rg-workflows",
+    "type": "Repository",
+    "title": "Awesome AI Workflows",
+    "url": "https://github.com/JFeimster/Awesome-AI-Workflows",
+    "sourceId": "repo-awesome-ai-workflows",
+    "source": "ResourceGrid",
+    "sourceCommit": "7dd4a57079eb648f637da1c5f332fb392d82c82e",
+    "sourcePath": "registries/resources/repositories.json",
+    "verification": "Canonical registry record and public GitHub repository metadata verified"
   }
 ]

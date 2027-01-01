@@ -1,0 +1,94 @@
+[
+  {
+    "slug": "choose-a-workflow",
+    "title": "Choose a workflow worth automating",
+    "stage": "Discover",
+    "sections": [
+      "Write one repeatable task and its trigger. List inputs, outputs and the person who reviews them.",
+      "Use Idea Validator to identify gaps. Use ROI Calculator with conservative assumptions, including review time and recurring cost.",
+      "Start with a narrow, read-only workflow. Treat estimates as assumptions, not guaranteed returns."
+    ],
+    "toolIds": [
+      "plugin-idea-validator",
+      "plugin-roi-calculator"
+    ],
+    "resourceIds": [
+      "article",
+      "newsletter"
+    ]
+  },
+  {
+    "slug": "choose-an-architecture",
+    "title": "Choose the simplest architecture",
+    "stage": "Design",
+    "sections": [
+      "If supplied text is enough, start with skills and reference files.",
+      "If external data or actions are essential, verify the existing connection and its exact operations before adding a custom integration.",
+      "Define permissions, credentials handling, human approval and failure behavior. Do not assume access."
+    ],
+    "toolIds": [
+      "plugin-architecture-advisor"
+    ],
+    "resourceIds": [
+      "article",
+      "video",
+      "rg-agent-library"
+    ]
+  },
+  {
+    "slug": "adapt-a-template",
+    "title": "Adapt an industry template",
+    "stage": "Build",
+    "sections": [
+      "Filter templates by industry or task and inspect the input/output contract.",
+      "Download portable JSON and import it into Studio, or create a new project from the Studio template selector. Existing projects are not overwritten.",
+      "Replace sample inputs and instructions with your own nonconfidential details. Revisit architecture and guardrails before exporting the starter."
+    ],
+    "toolIds": [
+      "plugin-template-library",
+      "interactive-plugin-builder",
+      "skill-md-generator"
+    ],
+    "resourceIds": [
+      "article",
+      "rg-workflows"
+    ]
+  },
+  {
+    "slug": "review-instructions",
+    "title": "Review instructions before testing",
+    "stage": "Validate",
+    "sections": [
+      "Check purpose, trigger, inputs, ordered steps, output format, missing information behavior and restrictions.",
+      "Use Instruction Inspector to locate possible gaps and conflicting directives. Its heuristic findings require human review; it does not certify safety.",
+      "Record observed results in Testing Lab. Include missing inputs, unauthorized actions, untrusted reference text and contradictory facts."
+    ],
+    "toolIds": [
+      "plugin-instruction-inspector",
+      "plugin-testing-lab",
+      "plugin-readiness-assessment"
+    ],
+    "resourceIds": [
+      "video",
+      "rg-agent-library"
+    ]
+  },
+  {
+    "slug": "package-a-project",
+    "title": "Package and review a starter",
+    "stage": "Distribute",
+    "sections": [
+      "Export portable workspace JSON as a backup. Keep sensitive data out of files and shared folders.",
+      "Download the development starter ZIP with specification, skill, test plan, reports and workspace JSON. The package is a scaffold, not an installed plugin.",
+      "Review the generated files, confirm platform-specific requirements and get required approvals before any external installation or release."
+    ],
+    "toolIds": [
+      "interactive-plugin-builder",
+      "plugin-readiness-assessment"
+    ],
+    "resourceIds": [
+      "article",
+      "newsletter"
+    ]
+  }
+]

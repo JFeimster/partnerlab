@@ -9,5 +9,11 @@
     "phase": "02",
     "activeTools": 7,
     "notes": "Studio, project portability, readiness and ROI"
+  },
+  {
+    "version": "0.3.0",
+    "phase": "03",
+    "activeTools": 9,
+    "notes": "Industry templates, instruction review, guides and ResourceGrid links"
   }
 ]

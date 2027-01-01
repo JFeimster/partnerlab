@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0
+
+- Add nine industry-specific project templates and browser-generated starter kits.
+- Activate Instruction Inspector with line-level heuristic findings and Markdown export.
+- Add searchable guides, contextual resources and a verified ResourceGrid projection.
+- Preserve the existing project schema, saved projects and indexing hold.
+
 ## 0.2.0
 
 - Add browser-local PluginLab Studio projects, staged review, explicit data handoffs and portable JSON.

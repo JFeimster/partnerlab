@@ -67,7 +67,7 @@ const server=http.createServer((req,res)=>{
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'Mobile page overflows horizontally');
   await page.getByLabel('Workflow purpose').fill('');
   assert.match(await page.locator('.preview').innerText(),/Purpose or audience is undefined/);
-  await page.goto(base+'/tools/plugin-template-library/');
+  await page.goto(base+'/tools/mcp-integration-planner/');
   await page.getByText('Planned preview. This tool is not operational yet.').waitFor();
   assert.equal(await page.locator('.workbench').count(),0);
   await page.goto(base+'/studio/');
@@ -83,8 +83,26 @@ const server=http.createServer((req,res)=>{
   await page.getByLabel('Import project JSON').setInputFiles({name:'project.json',mimeType:'application/json',buffer:fs.readFileSync(savedPath)});
   await page.getByText('Imported as a separate project.',{exact:false}).waitFor();
   await page.getByRole('button',{name:'Saved projects (2)',exact:true}).waitFor();
+  await page.setViewportSize({width:940,height:1200});
+  for(const mode of ['tools','embed','widget']){
+   assert.equal((await page.goto(base+'/'+mode+'/plugin-template-library/')).status(),200);
+   await page.getByLabel('Industry',{exact:true}).selectOption('Loan brokers');
+   await page.getByRole('button',{name:/Broker follow-up draft/}).waitFor();
+   const zipPromise=page.waitForEvent('download');await page.getByRole('button',{name:'Download starter ZIP'}).click();
+   const kit=await zipPromise;const zip=require('fflate').unzipSync(fs.readFileSync(await kit.path()));assert.ok(zip['workspace.json']);assert.ok(zip['skills/workflow/SKILL.md']);
+   assert.equal((await page.goto(base+'/'+mode+'/plugin-instruction-inspector/')).status(),200);
+   await page.getByLabel('Instructions',{exact:true}).fill('Always send messages. Require approval.');
+   await page.getByText('Automatic action and approval language both appear.',{exact:false}).waitFor();
+   const reviewPromise=page.waitForEvent('download');await page.getByRole('button',{name:'Download review'}).click();assert.match((await reviewPromise).suggestedFilename(),/\.md$/);
+  }
+  await page.goto(base+'/templates/');await page.getByLabel('Search templates').fill('inventory');await page.getByRole('button',{name:/Inventory review brief/}).waitFor();
+  await page.goto(base+'/studio/?template=inventory-review');await page.getByRole('button',{name:'Create project from template'}).click();
+  assert.equal(await page.getByLabel('Project name').inputValue(),'Inventory review brief');await page.getByRole('button',{name:'Saved projects (3)',exact:true}).waitFor();
+  await page.goto(base+'/guides/');await page.getByLabel('Search resources').fill('architecture');await page.getByRole('link',{name:/Choose the simplest architecture/}).click();await page.getByRole('heading',{name:'Choose the simplest architecture'}).waitFor();
+  await page.goto(base+'/resources/');await page.getByLabel('Resource type').selectOption('Repository');await page.getByRole('link',{name:/AI Agent Library/}).waitFor();
+  assert.equal((await page.goto(base+'/downloads/')).status(),200);await page.getByRole('button',{name:'Download starter ZIP'}).waitFor();
   assert.deepEqual(errors,[]);
-  console.log('Passed 21 active route checks, downloads, JSON round trips, decision and validation interactions, mobile layout, and planned preview.');
+  console.log('Passed 27 active route checks and Phase 03 knowledge interactions, downloads, JSON round trips, decision and validation interactions, mobile layout, and planned preview.');
  }finally{if(browser)await browser.close();server.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;server.close();});
 

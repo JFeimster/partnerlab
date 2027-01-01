@@ -1,6 +1,6 @@
 # PartnerLab
 
-PartnerLab is a browser-first engineering toolkit by Moonshine Capital. Phase 02 provides seven functional PluginLab tools within the existing Voltage Brutalism application.
+PartnerLab is a browser-first engineering toolkit by Moonshine Capital. Phase 03 provides nine functional PluginLab tools within the existing Voltage Brutalism application.
 
 ## Run locally
 
@@ -21,10 +21,14 @@ Open http://localhost:3000. To build the static application, run `npm run build`
 - SKILL.md Generator produces validated, escaped Markdown with YAML frontmatter.
 - Testing Lab records synthetic scenarios and manually observed results.
 
-Each active tool works at `/tools/[slug]/`, `/embed/[slug]/` and `/widget/[slug]/`. The five remaining modules are labeled planned. Studio connects active tools with browser-local projects, explicit field handoffs, staged review, JSON import/export and ZIP starter packages. Open `/studio/` to create or resume work, or `/studio/projects/` to manage saved projects.
+Each active tool works at `/tools/[slug]/`, `/embed/[slug]/` and `/widget/[slug]/`. The three remaining modules are labeled planned. Studio connects active tools with browser-local projects, explicit field handoffs, staged review, JSON import/export and ZIP starter packages. Open `/studio/` to create or resume work, or `/studio/projects/` to manage saved projects.
 
 - Readiness Assessment scores self-reported preparation.
 - ROI Calculator estimates time value, net costs and payback using user assumptions.
+
+- Template Library provides nine editable industry starters, compatible project JSON and starter ZIPs.
+- Instruction Inspector flags heuristic coverage gaps and potential risks without executing instructions.
+- Explore `/templates/`, `/guides/`, `/downloads/` and `/resources/`. ResourceGrid references are curated from verified public repository records. Existing workspace schema is unchanged.
 
 ## Validation
 

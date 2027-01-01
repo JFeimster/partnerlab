@@ -1,1 +1,14 @@
-[]
+[
+  {
+    "id": "resourcegrid",
+    "source": "https://github.com/JFeimster/ResourceGrid",
+    "mode": "curated-static-projection",
+    "sourceCommit": "7dd4a57079eb648f637da1c5f332fb392d82c82e",
+    "sourcePath": "registries/resources/repositories.json",
+    "resourceIds": [
+      "rg-agent-library",
+      "rg-brokerflow",
+      "rg-workflows"
+    ]
+  }
+]

@@ -1,0 +1,3 @@
+# ResourceGrid integration
+
+PartnerLab consumes a small, curated projection of the canonical ResourceGrid repository registry in `registry/resources.json`, not a separate catalog. Records retain source ID, source commit and source path. ResourceGrid snapshot: JFeimster/ResourceGrid at `7dd4a57079eb648f637da1c5f332fb392d82c82e`, `registries/resources/repositories.json`. Public repository existence was independently verified through GitHub metadata; private repositories are excluded. This is a static release-time selection, not a live synchronization service or verification of every feature of linked projects. Update the projection on a future explicitly scoped refresh. Existing editorial and community URLs are preserved.

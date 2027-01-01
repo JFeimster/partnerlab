@@ -12,5 +12,26 @@
     "format": "zip",
     "route": "/studio/",
     "generated": "browser"
+  },
+  {
+    "id": "pluginlab-template-json",
+    "collection": "pluginlab",
+    "format": "json",
+    "route": "/templates/",
+    "generated": "browser"
+  },
+  {
+    "id": "pluginlab-template-starter",
+    "collection": "pluginlab",
+    "format": "zip",
+    "route": "/downloads/",
+    "generated": "browser"
+  },
+  {
+    "id": "pluginlab-instruction-review",
+    "collection": "pluginlab",
+    "format": "markdown",
+    "route": "/tools/plugin-instruction-inspector/",
+    "generated": "browser"
   }
 ]

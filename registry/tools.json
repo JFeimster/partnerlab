@@ -106,8 +106,13 @@
     "icon": "folder",
     "phase": "03",
     "collection": "pluginlab",
-    "status": "planned",
-    "resourceIds": []
+    "status": "active",
+    "resourceIds": [
+      "article",
+      "newsletter",
+      "rg-workflows",
+      "rg-brokerflow"
+    ]
   },
   {
     "slug": "plugin-instruction-inspector",
@@ -117,8 +122,12 @@
     "icon": "search",
     "phase": "03",
     "collection": "pluginlab",
-    "status": "planned",
-    "resourceIds": []
+    "status": "active",
+    "resourceIds": [
+      "article",
+      "video",
+      "rg-agent-library"
+    ]
   },
   {
     "slug": "mcp-integration-planner",
