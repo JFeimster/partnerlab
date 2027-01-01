@@ -1,0 +1,150 @@
+[
+  {
+    "slug": "plugin-idea-validator",
+    "title": "Idea Validator",
+    "stage": "Discover",
+    "description": "Find the recurring job worth automating.",
+    "icon": "check",
+    "phase": "01",
+    "collection": "pluginlab",
+    "status": "active",
+    "resourceIds": [
+      "article",
+      "video",
+      "newsletter",
+      "community"
+    ]
+  },
+  {
+    "slug": "plugin-architecture-advisor",
+    "title": "Architecture Advisor",
+    "stage": "Design",
+    "description": "Choose the simplest integration that fits.",
+    "icon": "network",
+    "phase": "01",
+    "collection": "pluginlab",
+    "status": "active",
+    "resourceIds": [
+      "article",
+      "video"
+    ]
+  },
+  {
+    "slug": "interactive-plugin-builder",
+    "title": "Plugin Builder",
+    "stage": "Build",
+    "description": "Turn a workflow into a development specification.",
+    "icon": "blocks",
+    "phase": "01",
+    "collection": "pluginlab",
+    "status": "active",
+    "resourceIds": [
+      "article",
+      "video",
+      "community"
+    ]
+  },
+  {
+    "slug": "skill-md-generator",
+    "title": "SKILL.md Generator",
+    "stage": "Build",
+    "description": "Structure reusable instructions and guardrails.",
+    "icon": "code",
+    "phase": "01",
+    "collection": "pluginlab",
+    "status": "active",
+    "resourceIds": [
+      "article"
+    ]
+  },
+  {
+    "slug": "plugin-testing-lab",
+    "title": "Testing Lab",
+    "stage": "Validate",
+    "description": "Design test cases and review failure paths.",
+    "icon": "flask",
+    "phase": "01",
+    "collection": "pluginlab",
+    "status": "active",
+    "resourceIds": [
+      "newsletter"
+    ]
+  },
+  {
+    "slug": "plugin-readiness-assessment",
+    "title": "Readiness Assessment",
+    "stage": "Validate",
+    "description": "Review the preparation gaps before release.",
+    "icon": "check",
+    "phase": "02",
+    "collection": "pluginlab",
+    "status": "planned",
+    "resourceIds": []
+  },
+  {
+    "slug": "plugin-roi-calculator",
+    "title": "ROI Calculator",
+    "stage": "Discover",
+    "description": "Estimate the time and value of a workflow.",
+    "icon": "chart",
+    "phase": "02",
+    "collection": "pluginlab",
+    "status": "planned",
+    "resourceIds": []
+  },
+  {
+    "slug": "plugin-template-library",
+    "title": "Template Library",
+    "stage": "Build",
+    "description": "Start from reusable industry-specific patterns.",
+    "icon": "folder",
+    "phase": "03",
+    "collection": "pluginlab",
+    "status": "planned",
+    "resourceIds": []
+  },
+  {
+    "slug": "plugin-instruction-inspector",
+    "title": "Instruction Inspector",
+    "stage": "Validate",
+    "description": "Identify ambiguities and missing constraints.",
+    "icon": "search",
+    "phase": "03",
+    "collection": "pluginlab",
+    "status": "planned",
+    "resourceIds": []
+  },
+  {
+    "slug": "mcp-integration-planner",
+    "title": "MCP Integration Planner",
+    "stage": "Design",
+    "description": "Map external data, actions and permissions.",
+    "icon": "network",
+    "phase": "04",
+    "collection": "pluginlab",
+    "status": "planned",
+    "resourceIds": []
+  },
+  {
+    "slug": "plugin-architecture-visualizer",
+    "title": "Architecture Visualizer",
+    "stage": "Design",
+    "description": "Explore the relationships between components.",
+    "icon": "network",
+    "phase": "04",
+    "collection": "pluginlab",
+    "status": "planned",
+    "resourceIds": []
+  },
+  {
+    "slug": "plugin-distribution-planner",
+    "title": "Distribution Planner",
+    "stage": "Distribute",
+    "description": "Prepare release and distribution pathways.",
+    "icon": "arrow",
+    "phase": "04",
+    "collection": "pluginlab",
+    "status": "planned",
+    "resourceIds": []
+  }
+]

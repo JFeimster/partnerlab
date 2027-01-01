@@ -1,0 +1,21 @@
+.workbench .field textarea{width:100%;resize:vertical;min-height:80px;background:var(--canvas);border:var(--rule);color:var(--text);padding:12px;font:inherit}
+.workbench .field textarea:focus-visible,.workbench summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.workbench .field input[type=checkbox]{width:22px;min-height:22px;accent-color:var(--accent)}
+.workbench .stack,.case-editor{display:grid;gap:12px}
+.workbench .stack{padding-top:12px}
+.workbench summary{cursor:pointer;font:700 13px var(--mono)}
+.case-editor{border:var(--rule);padding:14px;min-width:0}
+.case-editor legend{font:700 12px var(--mono);padding:0 6px}
+.workbench .btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.workbench .inspector{position:sticky;top:12px;align-self:start}
+.workbench .preview{max-height:65vh;overflow:auto}
+.distribution.compact .workbench .inspector{position:static}
+@media(max-width:760px){.workbench .inspector{position:static}}
+@media print{.workbench .preview{max-height:none;overflow:visible}}
+
+
+.result-visual{display:grid;gap:10px;border:var(--rule);padding:14px;background:var(--canvas)}
+.result-visual meter{width:100%;height:18px;accent-color:var(--accent)}
+.architecture-diagram{display:grid;gap:4px;text-align:center}
+.diagram-node{border:var(--rule);padding:10px;background:var(--raised);font:700 13px var(--mono)}
+.diagram-arrow{display:block;color:var(--tech);padding:3px;font-weight:700}

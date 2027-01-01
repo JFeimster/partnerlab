@@ -1,0 +1,237 @@
+{
+  "offlineRoutes": 58,
+  "localLinks": "pass",
+  "checks": [
+    {
+      "check": "responsive width",
+      "width": 1440,
+      "route": "/",
+      "pass": true
+    },
+    {
+      "check": "responsive width",
+      "width": 1440,
+      "route": "tools",
+      "pass": true
+    },
+    {
+      "check": "responsive width",
+      "width": 1440,
+      "route": "collections/pluginlab",
+      "pass": true
+    },
+    {
+      "check": "responsive width",
+      "width": 1440,
+      "route": "studio/build",
+      "pass": true
+    },
+    {
+      "check": "responsive width",
+      "width": 1440,
+      "route": "tools/skill-md-generator",
+      "pass": true
+    },
+    {
+      "check": "responsive width",
+      "width": 1440,
+      "route": "embed/skill-md-generator",
+      "pass": true
+    },
+    {
+      "check": "responsive width",
+      "width": 1440,
+      "route": "widget/skill-md-generator",
+      "pass": true
+    },
+    {
+      "check": "responsive width",
+      "width": 1440,
+      "route": "print/skill-md-generator",
+      "pass": true
+    },
+    {
+      "check": "responsive width",
+      "width": 1440,
+      "route": "resources",
+      "pass": true
+    },
+    {
+      "check": "responsive width",
+      "width": 940,
+      "route": "/",
+      "pass": true
+    },
+    {
+      "check": "responsive width",
+      "width": 940,
+      "route": "tools",
+      "pass": true
+    },
+    {
+      "check": "responsive width",
+      "width": 940,
+      "route": "collections/pluginlab",
+      "pass": true
+    },
+    {
+      "check": "responsive width",
+      "width": 940,
+      "route": "studio/build",
+      "pass": true
+    },
+    {
+      "check": "responsive width",
+      "width": 940,
+      "route": "tools/skill-md-generator",
+      "pass": true
+    },
+    {
+      "check": "responsive width",
+      "width": 940,
+      "route": "embed/skill-md-generator",
+      "pass": true
+    },
+    {
+      "check": "responsive width",
+      "width": 940,
+      "route": "widget/skill-md-generator",
+      "pass": true
+    },
+    {
+      "check": "responsive width",
+      "width": 940,
+      "route": "print/skill-md-generator",
+      "pass": true
+    },
+    {
+      "check": "responsive width",
+      "width": 940,
+      "route": "resources",
+      "pass": true
+    },
+    {
+      "check": "responsive width",
+      "width": 390,
+      "route": "/",
+      "pass": true
+    },
+    {
+      "check": "responsive width",
+      "width": 390,
+      "route": "tools",
+      "pass": true
+    },
+    {
+      "check": "responsive width",
+      "width": 390,
+      "route": "collections/pluginlab",
+      "pass": true
+    },
+    {
+      "check": "responsive width",
+      "width": 390,
+      "route": "studio/build",
+      "pass": true
+    },
+    {
+      "check": "responsive width",
+      "width": 390,
+      "route": "tools/skill-md-generator",
+      "pass": true
+    },
+    {
+      "check": "responsive width",
+      "width": 390,
+      "route": "embed/skill-md-generator",
+      "pass": true
+    },
+    {
+      "check": "responsive width",
+      "width": 390,
+      "route": "widget/skill-md-generator",
+      "pass": true
+    },
+    {
+      "check": "responsive width",
+      "width": 390,
+      "route": "print/skill-md-generator",
+      "pass": true
+    },
+    {
+      "check": "responsive width",
+      "width": 390,
+      "route": "resources",
+      "pass": true
+    },
+    {
+      "check": "responsive width",
+      "width": 320,
+      "route": "/",
+      "pass": true
+    },
+    {
+      "check": "responsive width",
+      "width": 320,
+      "route": "tools",
+      "pass": true
+    },
+    {
+      "check": "responsive width",
+      "width": 320,
+      "route": "collections/pluginlab",
+      "pass": true
+    },
+    {
+      "check": "responsive width",
+      "width": 320,
+      "route": "studio/build",
+      "pass": true
+    },
+    {
+      "check": "responsive width",
+      "width": 320,
+      "route": "tools/skill-md-generator",
+      "pass": true
+    },
+    {
+      "check": "responsive width",
+      "width": 320,
+      "route": "embed/skill-md-generator",
+      "pass": true
+    },
+    {
+      "check": "responsive width",
+      "width": 320,
+      "route": "widget/skill-md-generator",
+      "pass": true
+    },
+    {
+      "check": "responsive width",
+      "width": 320,
+      "route": "print/skill-md-generator",
+      "pass": true
+    },
+    {
+      "check": "responsive width",
+      "width": 320,
+      "route": "resources",
+      "pass": true
+    },
+    {
+      "check": "catalog search, stage filter and empty result",
+      "pass": true
+    },
+    {
+      "check": "theme switch",
+      "pass": true
+    },
+    {
+      "check": "print action and print CSS",
+      "pass": true
+    }
+  ],
+  "browserMethod": "Chromium DOM injection of generated markup with exact CSS and JS; local navigation blocked by environment policy; links statically checked; query mode and persistence not end-to-end verified",
+  "nextBuild": "not run: npm registry inaccessible",
+  "powershellRuntime": "not available"
+}

@@ -1,0 +1,20 @@
+// Version 1 documents contain data only. Imported content is never executed.
+export const CONTRACT_VERSION = '1.0.0' as const;
+export type Architecture = 'skills' | 'connected' | 'mcp';
+export type DecisionInput = { externalData:boolean; externalActions:boolean; permissions:string; authentication:boolean; existingConnection:'verified'|'unverified'|'unavailable'; customIntegration:boolean };
+export type Idea = { purpose:string; audience:string; frequency:'daily'|'weekly'|'monthly'|'rare'; repeatable:boolean; inputs:string; outputs:string; minutes:number; complexity:'low'|'medium'|'high'; sensitivity:'public'|'internal'|'sensitive'; oversight:'review'|'approval'|'none' };
+export type Skill = { name:string; description:string; invocation:string; inputs:string; steps:string; output:string; references:string; missing:string; validation:string; safety:string };
+export type Builder = { name:string; audience:string; objectives:string; inputs:string; outputs:string; instructions:string; references:string; integration:DecisionInput; permissions:string; guardrails:string; tests:string; distribution:'private'|'team'|'public'; };
+export type TestStatus = 'not-run'|'pass'|'fail';
+export type TestKind = 'valid'|'missing'|'contradictory'|'out-of-scope'|'unauthorized'|'untrusted'|'structure';
+export type TestCase = { id:string; kind:TestKind; input:string; expected:string; actual:string; status:TestStatus; requiredKeys:string };
+export type Testing = { cases:TestCase[] };
+export type ToolData = { 'plugin-idea-validator':Idea; 'plugin-architecture-advisor':DecisionInput; 'interactive-plugin-builder':Builder; 'skill-md-generator':Skill; 'plugin-testing-lab':Testing };
+export type ToolId = keyof ToolData;
+export type Document<T> = { schemaVersion:typeof CONTRACT_VERSION; kind:ToolId; data:T };
+export type Validation = { valid:boolean; errors:string[] };
+export type Recommendation = { architecture:Architecture; rationale:string[]; components:string[]; security:string[]; diagram:string[]; checklist:string[] };
+export type Assessment = { score:number; factors:{label:string; points:number; reason:string}[]; blockers:string[]; improvements:string[]; scope:string };
+export type ExportPackage = { schemaVersion:typeof CONTRACT_VERSION; files:Record<string,string> };
+export type PluginSpecification = { schemaVersion:typeof CONTRACT_VERSION; configuration:Builder; recommendation:Recommendation; skill:Skill };
+export const toolIds:ToolId[] = ['plugin-idea-validator','plugin-architecture-advisor','interactive-plugin-builder','skill-md-generator','plugin-testing-lab'];

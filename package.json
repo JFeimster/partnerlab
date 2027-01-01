@@ -1,0 +1,35 @@
+{
+  "name": "partnerlab",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "typecheck": "tsc --noEmit",
+    "preview": "node scripts/development/serve-preview.cjs",
+    "preview:build": "node scripts/development/build-design-preview.cjs",
+    "check:phase00": "node scripts/validation/check-phase00.cjs",
+    "test": "node --test tests/unit/*.test.cjs",
+    "test:browser": "node scripts/validation/check-browser.cjs",
+    "check": "npm run typecheck && npm test && npm run build"
+  },
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "dependencies": {
+    "@fontsource/dm-sans": "^5.0.0",
+    "@fontsource/ibm-plex-mono": "^5.0.0",
+    "@fontsource/space-grotesk": "^5.0.0",
+    "fflate": "^0.8.4",
+    "next": "^16.0.10",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "playwright": "^1.55.1",
+    "typescript": "^5.9.3"
+  }
+}

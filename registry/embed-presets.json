@@ -1,0 +1,9 @@
+[
+  {
+    "id": "wix-desktop",
+    "width": 940,
+    "height": 1200,
+    "responsive": true,
+    "configurableHeight": true
+  }
+]

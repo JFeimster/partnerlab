@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+
+# Build output
+.next/
+out/
+dist/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# Deployment
+.vercel/
+
+# Secrets
+.env*
+!.env.example
+*.pem
+
+# Test output
+playwright-report/
+test-results/
+
+# Local production assets
+assets/source/*
+!assets/source/.gitkeep
+
+# Logs and temporary files
+*.log
+*.tmp
+.cache/
+
+# Operating system
+.DS_Store
+Thumbs.db
+Desktop.ini

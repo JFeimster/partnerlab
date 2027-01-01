@@ -1,0 +1,18 @@
+[
+  {
+    "mode": "standalone",
+    "path": "/tools/{slug}/"
+  },
+  {
+    "mode": "embed",
+    "path": "/embed/{slug}/"
+  },
+  {
+    "mode": "widget",
+    "path": "/widget/{slug}/"
+  },
+  {
+    "mode": "print",
+    "path": "/print/{slug}/"
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "article",
+    "type": "Article",
+    "title": "Create a custom ChatGPT plugin",
+    "url": "https://www.distilledfunding.com/post/create-custom-chatgpt-plugin"
+  },
+  {
+    "id": "video",
+    "type": "Video",
+    "title": "Plugin development walkthrough",
+    "url": "https://youtu.be/08R3AeH6FOA"
+  },
+  {
+    "id": "newsletter",
+    "type": "Newsletter",
+    "title": "The first AI plugin you build should probably be boring",
+    "url": "https://funding-agency-blueprint.vercel.app/editions/the-first-ai-plugin-you-build-should-probably-be-boring/"
+  },
+  {
+    "id": "community",
+    "type": "Community",
+    "title": "AI Lab community",
+    "url": "https://www.distilledfunding.com/go/ai-lab"
+  }
+]

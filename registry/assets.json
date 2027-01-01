@@ -1,0 +1,32 @@
+[
+  {
+    "id": "partnerlab-mark",
+    "path": "/images/brand/mark.svg",
+    "kind": "logo",
+    "source": "Original Phase 00 vector"
+  },
+  {
+    "id": "partnerlab-wordmark-dark",
+    "path": "/images/brand/wordmark-dark.svg",
+    "kind": "wordmark",
+    "source": "Original Phase 00 vector"
+  },
+  {
+    "id": "partnerlab-wordmark-light",
+    "path": "/images/brand/wordmark-light.svg",
+    "kind": "wordmark",
+    "source": "Original Phase 00 vector"
+  },
+  {
+    "id": "partnerlab-favicon",
+    "path": "/icon.svg",
+    "kind": "icon",
+    "source": "Original Phase 00 vector"
+  },
+  {
+    "id": "pluginlab-art",
+    "path": "/images/collections/pluginlab.svg",
+    "kind": "collection-art",
+    "source": "Original Phase 00 vector schematic"
+  }
+]

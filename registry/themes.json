@@ -1,0 +1,50 @@
+[
+  {
+    "id": "voltage-brutalism",
+    "name": "Voltage Brutalism",
+    "version": "0.0.1",
+    "status": "phase-00",
+    "concept": "Premium industrial product design: expressive typography, asymmetric bento discovery and restrained technical workspaces.",
+    "palette": {
+      "canvas": "#0A0B0D",
+      "panel": "#15191E",
+      "raised": "#20262C",
+      "line": "#424A53",
+      "text": "#F5F5F0",
+      "muted": "#B0BAC4",
+      "lime": "#C7FF32",
+      "cyan": "#42E8ED",
+      "paper": "#F5F3EA",
+      "ink": "#111315",
+      "violet": "#A99AFF",
+      "error": "#FF8585",
+      "warning": "#FFD166"
+    },
+    "typography": {
+      "display": "Space Grotesk",
+      "body": "DM Sans",
+      "technical": "IBM Plex Mono",
+      "fallback": "system sans and monospace"
+    },
+    "layout": {
+      "marketing": "12-column asymmetrical grid",
+      "workspace": "navigation rail + task + optional output inspector",
+      "embed": "one column or two panels; no global header",
+      "print": "white background, ink text"
+    },
+    "motion": "120ms feedback; reduced-motion support",
+    "sourceReferences": [
+      "voltage-finos",
+      "protocol-grid",
+      "punk-utility-brutalism",
+      "brokers-manifesto",
+      "agency-signal"
+    ],
+    "guardrails": [
+      "No false live telemetry or working-engine claims",
+      "Use lime for primary actions, cyan for technical accents",
+      "Do not use color alone for state",
+      "No decorative effects that obscure inputs"
+    ]
+  }
+]
