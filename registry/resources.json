@@ -55,5 +55,17 @@
     "sourceCommit": "7dd4a57079eb648f637da1c5f332fb392d82c82e",
     "sourcePath": "registries/resources/repositories.json",
     "verification": "Canonical registry record and public GitHub repository metadata verified"
+  },
+  {
+    "id": "stacklab",
+    "type": "Related tool",
+    "title": "StackLab",
+    "url": "https://stacklab-beta.vercel.app/"
+  },
+  {
+    "id": "capability-lab",
+    "type": "Related tool",
+    "title": "Capability Lab",
+    "url": "https://capabilitylab.vercel.app/"
   }
 ]

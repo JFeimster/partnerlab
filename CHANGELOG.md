@@ -1,3 +1,10 @@
+# v0.5.0 — Commercial Distribution
+
+- Added twelve registry-derived launch pages and downloadable partner publication kits.
+- Added sanitized link attribution, configurable fixed-height embed snippets, artwork briefs and Wix handoffs.
+- Added a downloadable offline ROI utility using the existing calculation engine.
+- Artwork production, destination publication and host compatibility testing remain operator tasks.
+
 # Changelog
 
 ## 0.4.0

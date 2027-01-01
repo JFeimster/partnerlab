@@ -14,5 +14,13 @@
   {
     "mode": "print",
     "path": "/print/{slug}/"
+  },
+  {
+    "mode": "launch",
+    "path": "/launch/{slug}/"
+  },
+  {
+    "mode": "share",
+    "path": "/share/{slug}/"
   }
 ]

@@ -1,0 +1,8 @@
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');const ts=require('typescript');
+require.extensions['.ts']=(m,f)=>m._compile(ts.transpileModule(fs.readFileSync(f,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,esModuleInterop:true,resolveJsonModule:true}}).outputText,f);
+const e=require('../../core/distribution/engine.ts');const tools=require('../../registry/tools.json');
+test('attribution rejects sensitive and unknown values and constrains destinations',()=>{assert.deepEqual(e.cleanAttribution(new URLSearchParams('utm_source=NEWSLETTER&partner_id=jane@example.com&input=private&utm_medium=email')), {utm_source:'newsletter',utm_medium:'email'});assert.throws(()=>e.trackedPath('//evil.example/',{}));assert.equal(e.trackedPath('/tools/plugin-roi-calculator/',{source:'test'}),'/tools/plugin-roi-calculator/?source=test');});
+test('dimensions and markup are bounded and escaped',()=>{assert.deepEqual(e.dimensions('1','4000'),{width:940,height:1200});assert.deepEqual(e.dimensions('390','900'),{width:390,height:900});assert.equal(e.escapeHTML('<"&'), '&lt;&quot;&amp;');});
+test('all active tools derive publication packages from the canonical registry',()=>{assert.equal(tools.filter(t=>t.status==='active').length,12);for(const t of tools.filter(t=>t.status==='active')){const kit=e.packageFor(t.slug,'https://example.com',{utm_source:'partner'});assert.match(kit['PUBLICATION.md'],/Wix Groups/);assert.match(kit['FIELD-WORKSHEET.md'],new RegExp(t.slug));assert.match(kit['ARTWORK-BRIEF.md'],/brief/);assert.ok(!kit['EMBED.html'].includes('undefined'));}assert.throws(()=>e.packageFor('../bad','https://example.com'));});
