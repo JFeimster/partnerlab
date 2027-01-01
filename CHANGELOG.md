@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0
+
+- Activate all twelve PluginLab tools with MCP planning, interactive architecture diagrams and distribution review.
+- Add advanced Studio planning panels, report exports, instruction risk signals and reusable collection/tool scaffolds.
+- Preserve saved project format and production-only Vercel policy.
+
 ## 0.3.0
 
 - Add nine industry-specific project templates and browser-generated starter kits.

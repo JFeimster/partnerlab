@@ -67,9 +67,7 @@ const server=http.createServer((req,res)=>{
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'Mobile page overflows horizontally');
   await page.getByLabel('Workflow purpose').fill('');
   assert.match(await page.locator('.preview').innerText(),/Purpose or audience is undefined/);
-  await page.goto(base+'/tools/mcp-integration-planner/');
-  await page.getByText('Planned preview. This tool is not operational yet.').waitFor();
-  assert.equal(await page.locator('.workbench').count(),0);
+
   await page.goto(base+'/studio/');
   await page.getByRole('button',{name:'New project',exact:true}).click();
   await page.getByLabel('Project name').fill('Browser persistence test');
@@ -101,8 +99,39 @@ const server=http.createServer((req,res)=>{
   await page.goto(base+'/guides/');await page.getByLabel('Search resources').fill('architecture');await page.getByRole('link',{name:/Choose the simplest architecture/}).click();await page.getByRole('heading',{name:'Choose the simplest architecture'}).waitFor();
   await page.goto(base+'/resources/');await page.getByLabel('Resource type').selectOption('Repository');await page.getByRole('link',{name:/AI Agent Library/}).waitFor();
   assert.equal((await page.goto(base+'/downloads/')).status(),200);await page.getByRole('button',{name:'Download starter ZIP'}).waitFor();
+  for(const mode of ['tools','embed','widget']){
+   assert.equal((await page.goto(base+'/'+mode+'/mcp-integration-planner/')).status(),200);
+   await page.getByLabel('Target system',{exact:true}).fill('Synthetic CRM');
+   await page.getByLabel('Required operation',{exact:true}).fill('Update a test record');
+   await page.getByLabel('Access type',{exact:true}).selectOption('write');
+   await page.getByLabel('Transport',{exact:true}).selectOption('remote');
+   await page.getByLabel('Authentication',{exact:true}).selectOption('oauth');
+   await page.getByLabel('Permission scope',{exact:true}).fill('Synthetic record only');
+   await page.getByText('Require explicit approval before external writes.',{exact:true}).waitFor();
+   await page.getByLabel('Explicit write approval',{exact:true}).check();
+   await page.getByLabel('Synthetic tests prepared',{exact:true}).check();
+   await page.getByRole('heading',{name:'Review gaps (0)',exact:true}).waitFor();
+   let d=page.waitForEvent('download');await page.getByRole('button',{name:'Download integration plan',exact:true}).click();assert.equal((await d).suggestedFilename(),'mcp-integration-plan.md');
+   assert.equal((await page.goto(base+'/'+mode+'/plugin-architecture-visualizer/')).status(),200);
+   await page.getByLabel('External data',{exact:true}).check();await page.getByLabel('Existing connection',{exact:true}).selectOption('verified');
+   await page.getByRole('heading',{name:'Architecture: connected',exact:true}).waitFor();
+   await page.getByLabel('Custom integration',{exact:true}).check();await page.getByLabel('External actions',{exact:true}).check();await page.getByLabel('Authentication required',{exact:true}).check();await page.getByLabel('Architecture permissions',{exact:true}).fill('Test only');
+   await page.getByRole('heading',{name:'Architecture: mcp',exact:true}).waitFor();
+   await page.getByRole('button',{name:'Approval gate',exact:true}).click();await page.getByRole('heading',{name:'Approval gate details',exact:true}).waitFor();
+   d=page.waitForEvent('download');await page.getByRole('button',{name:'Download architecture plan',exact:true}).click();assert.equal((await d).suggestedFilename(),'architecture-plan.md');
+   assert.equal((await page.goto(base+'/'+mode+'/plugin-distribution-planner/')).status(),200);
+   await page.getByLabel('Intended audience',{exact:true}).selectOption('team');await page.getByLabel('Distribution channel',{exact:true}).selectOption('embed');
+   for(const label of ['Specification reviewed','Permissions reviewed','Observed tests passed','Privacy reviewed','Destination requirements verified'])await page.getByLabel(label,{exact:true}).check();
+   await page.getByRole('heading',{name:'Review gaps (0)',exact:true}).waitFor();
+   await page.getByText('Verify framing, responsive layout and host permissions.',{exact:true}).waitFor();
+   d=page.waitForEvent('download');await page.getByRole('button',{name:'Download distribution plan',exact:true}).click();assert.equal((await d).suggestedFilename(),'distribution-plan.md');
+   await page.getByLabel('Collection slug',{exact:true}).fill('test-collection');await page.getByLabel('Tool slug',{exact:true}).fill('test-tool');
+   d=page.waitForEvent('download');await page.getByRole('button',{name:'Download collection scaffold',exact:true}).click();const scaffold=require('fflate').unzipSync(fs.readFileSync(await (await d).path()));assert.ok(scaffold['tools/test-tool/engine.ts']);
+  }
+  await page.goto(base+'/studio/design/');await page.getByText('Plan MCP integration',{exact:true}).click();await page.getByLabel('Target system',{exact:true}).waitFor();await page.getByText('Explore architecture diagram',{exact:true}).click();await page.getByLabel('External data',{exact:true}).waitFor();
+  await page.goto(base+'/studio/distribute/');await page.getByText('Plan distribution',{exact:true}).click();await page.getByLabel('Distribution channel',{exact:true}).waitFor();
   assert.deepEqual(errors,[]);
-  console.log('Passed 27 active route checks and Phase 03 knowledge interactions, downloads, JSON round trips, decision and validation interactions, mobile layout, and planned preview.');
+  console.log('Passed 36 active route checks and Phase 03/04 knowledge and planning interactions, downloads, JSON round trips, decision and validation interactions, mobile layout, and Studio integration.');
  }finally{if(browser)await browser.close();server.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;server.close();});
 

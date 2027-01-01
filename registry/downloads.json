@@ -33,5 +33,33 @@
     "format": "markdown",
     "route": "/tools/plugin-instruction-inspector/",
     "generated": "browser"
+  },
+  {
+    "id": "pluginlab-mcp-plan",
+    "collection": "pluginlab",
+    "format": "markdown",
+    "route": "/tools/mcp-integration-planner/",
+    "generated": "browser"
+  },
+  {
+    "id": "pluginlab-architecture-plan",
+    "collection": "pluginlab",
+    "format": "markdown",
+    "route": "/tools/plugin-architecture-visualizer/",
+    "generated": "browser"
+  },
+  {
+    "id": "pluginlab-distribution-plan",
+    "collection": "pluginlab",
+    "format": "markdown",
+    "route": "/tools/plugin-distribution-planner/",
+    "generated": "browser"
+  },
+  {
+    "id": "pluginlab-collection-scaffold",
+    "collection": "pluginlab",
+    "format": "zip",
+    "route": "/tools/plugin-distribution-planner/",
+    "generated": "browser"
   }
 ]

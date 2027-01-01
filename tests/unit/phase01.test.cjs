@@ -74,7 +74,7 @@ test('versioned documents round trip and reject invalid input',()=>{
 });
 test('canonical registry, resources and route files agree',()=>{
  const entries=require('../../registry/tools.json'),resources=require('../../registry/resources.json'),modes=require('../../registry/distribution.json');
- assert.equal(entries.length,12);assert.deepEqual(entries.filter(t=>t.status==='active').map(t=>t.slug).sort(),[...toolIds,...require('../../core/contracts/knowledge.ts').knowledgeToolIds].sort());
+ assert.equal(entries.length,12);assert.deepEqual(entries.filter(t=>t.status==='active').map(t=>t.slug).sort(),[...toolIds,...require('../../core/contracts/knowledge.ts').knowledgeToolIds,...require('../../core/contracts/advanced.ts').advancedToolIds].sort());
  assert.equal(new Set(entries.map(t=>t.slug)).size,entries.length);
  for(const t of entries){
   for(const id of t.resourceIds)assert.ok(resources.some(r=>r.id===id));

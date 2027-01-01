@@ -137,8 +137,12 @@
     "icon": "network",
     "phase": "04",
     "collection": "pluginlab",
-    "status": "planned",
-    "resourceIds": []
+    "status": "active",
+    "resourceIds": [
+      "article",
+      "video",
+      "rg-agent-library"
+    ]
   },
   {
     "slug": "plugin-architecture-visualizer",
@@ -148,8 +152,12 @@
     "icon": "network",
     "phase": "04",
     "collection": "pluginlab",
-    "status": "planned",
-    "resourceIds": []
+    "status": "active",
+    "resourceIds": [
+      "article",
+      "video",
+      "rg-agent-library"
+    ]
   },
   {
     "slug": "plugin-distribution-planner",
@@ -159,7 +167,11 @@
     "icon": "arrow",
     "phase": "04",
     "collection": "pluginlab",
-    "status": "planned",
-    "resourceIds": []
+    "status": "active",
+    "resourceIds": [
+      "article",
+      "newsletter",
+      "community"
+    ]
   }
 ]
