@@ -1,1 +1,16 @@
-[]
+[
+  {
+    "id": "pluginlab-project-json",
+    "collection": "pluginlab",
+    "format": "json",
+    "route": "/studio/",
+    "generated": "browser"
+  },
+  {
+    "id": "pluginlab-project-starter",
+    "collection": "pluginlab",
+    "format": "zip",
+    "route": "/studio/",
+    "generated": "browser"
+  }
+]

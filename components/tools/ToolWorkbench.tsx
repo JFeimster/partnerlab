@@ -9,8 +9,10 @@ import {generateSkill} from '../../tools/skill-md-generator/engine';
 import {buildPackage} from '../../tools/interactive-plugin-builder/engine';
 import {newCase,kinds,structuralCheck,testReport} from '../../tools/plugin-testing-lab/engine';
 import {ResultVisual} from './ResultVisual';
+import {readinessReport} from '../../tools/plugin-readiness-assessment/engine';
+import {roiReport} from '../../tools/plugin-roi-calculator/engine';
 import {initial,fields,decisionFields,field,type FieldDef} from './workbench-data';
-function download(name:string,content:string|Uint8Array,type:string){
+export function download(name:string,content:string|Uint8Array,type:string){
  const blob=new Blob([typeof content==='string'?content:new Uint8Array(content)],{type});
  const url=URL.createObjectURL(blob),a=document.createElement('a'); a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
@@ -26,8 +28,10 @@ function CaseEditor({cases,change}:{cases:TestCase[];change:(v:TestCase[])=>void
  <button type="button" className="btn" disabled={cases.length===1} onClick={()=>{change(cases.filter((_,j)=>j!==i));setChecks({});}}>Remove scenario</button></fieldset>)}
  <button type="button" className="btn" disabled={cases.length>=50} onClick={()=>{let n=1;while(cases.some(c=>c.id==='TEST-'+n))n++;change([...cases,newCase('valid','TEST-'+n)]);}}>Add scenario</button></>;
 }
-export function ToolWorkbench({id}:{id:ToolId}){
- const [data,setData]=useState<ToolData[ToolId]>(()=>structuredClone(initial[id]));
+export function ToolWorkbench({id,controlledData,onDataChange}:{id:ToolId;controlledData?:ToolData[ToolId];onDataChange?:(value:ToolData[ToolId])=>void}){
+ const [localData,setLocalData]=useState<ToolData[ToolId]>(()=>structuredClone(initial[id]));
+ const data=controlledData??localData;
+ function setData(next:ToolData[ToolId]|((prev:ToolData[ToolId])=>ToolData[ToolId])){if(onDataChange)onDataChange(typeof next==='function'?next(data):next);else setLocalData(next);}
  const [message,setMessage]=useState(''); const [importText,setImportText]=useState('');
  const validation=validateData(id,data); let output='',error='',files:Record<string,string>|undefined;
  if(validation.valid){try{
@@ -36,6 +40,8 @@ export function ToolWorkbench({id}:{id:ToolId}){
   if(id==='skill-md-generator')output=generateSkill(data as Skill);
   if(id==='interactive-plugin-builder'){files=buildPackage(data as Builder).files;output=Object.entries(files).map(([name,body])=>'===== '+name+' =====\n'+body).join('\n');}
   if(id==='plugin-testing-lab')output=testReport(data as Testing);
+  if(id==='plugin-readiness-assessment')output=readinessReport(data as ToolData['plugin-readiness-assessment']);
+  if(id==='plugin-roi-calculator')output=roiReport(data as ToolData['plugin-roi-calculator']);
  }catch(e){error=e instanceof Error?e.message:'Unable to generate output.';}}
  else error=validation.errors.join(' ');
  function update(key:string,v:unknown){setData(prev=>({...prev,[key]:v}));setMessage('');}

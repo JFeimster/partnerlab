@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0
+
+- Add browser-local PluginLab Studio projects, staged review, explicit data handoffs and portable JSON.
+- Activate Readiness Assessment and ROI Calculator across existing distribution modes.
+- Add project-specific ZIP starter packages, including reports and editable skill.
+- Keep indexing disabled pending separate review.
+
 ## 0.1.0
 
 - Activate five browser-side PluginLab tools.

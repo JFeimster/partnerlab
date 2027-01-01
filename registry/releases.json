@@ -1,1 +1,13 @@
-[]
+[
+  {
+    "version": "0.1.0",
+    "phase": "01",
+    "activeTools": 5
+  },
+  {
+    "version": "0.2.0",
+    "phase": "02",
+    "activeTools": 7,
+    "notes": "Studio, project portability, readiness and ROI"
+  }
+]

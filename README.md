@@ -1,6 +1,6 @@
 # PartnerLab
 
-PartnerLab is a browser-first engineering toolkit by Moonshine Capital. Phase 01 provides five independent PluginLab tools within the existing Voltage Brutalism application.
+PartnerLab is a browser-first engineering toolkit by Moonshine Capital. Phase 02 provides seven functional PluginLab tools within the existing Voltage Brutalism application.
 
 ## Run locally
 
@@ -21,7 +21,10 @@ Open http://localhost:3000. To build the static application, run `npm run build`
 - SKILL.md Generator produces validated, escaped Markdown with YAML frontmatter.
 - Testing Lab records synthetic scenarios and manually observed results.
 
-Each active tool works at `/tools/[slug]/`, `/embed/[slug]/` and `/widget/[slug]/`. The seven remaining modules are labeled planned. Studio provides navigation between tools. Persistent projects remain planned.
+Each active tool works at `/tools/[slug]/`, `/embed/[slug]/` and `/widget/[slug]/`. The five remaining modules are labeled planned. Studio connects active tools with browser-local projects, explicit field handoffs, staged review, JSON import/export and ZIP starter packages. Open `/studio/` to create or resume work, or `/studio/projects/` to manage saved projects.
+
+- Readiness Assessment scores self-reported preparation.
+- ROI Calculator estimates time value, net costs and payback using user assumptions.
 
 ## Validation
 
@@ -36,7 +39,7 @@ The browser check serves the static export on localhost and requires Google Chro
 
 ## Data handling
 
-Tool inputs stay in the current browser session. JSON imports are limited to supported versioned documents and 256 KB. Imported instructions are treated as text. Generated packages require human review and do not guarantee installation or platform approval.
+Standalone tool inputs stay in the current browser session. Studio stores up to eight projects locally; exports are portable, unencrypted files. Avoid credentials and confidential records. JSON imports are limited to supported versioned documents and 256 KB. Imported instructions are treated as text. Generated packages require human review and do not guarantee installation or platform approval.
 
 ## Release preparation
 

@@ -8,7 +8,9 @@ const shapes:Record<ToolId,Shape> = {
  'plugin-architecture-advisor':decision,
  'interactive-plugin-builder':{name:'text',audience:'text',objectives:'text',inputs:'text',outputs:'text',instructions:'text',references:'text',integration:{object:decision},permissions:'text',guardrails:'text',tests:'text',distribution:['private','team','public']},
  'skill-md-generator':{name:'text',description:'text',invocation:'text',inputs:'text',steps:'text',output:'text',references:'text',missing:'text',validation:'text',safety:'text'},
- 'plugin-testing-lab':{cases:{array:test}}
+ 'plugin-testing-lab':{cases:{array:test}},
+ 'plugin-readiness-assessment':{scope:'bool',inputs:'bool',instructions:'bool',permissions:'bool',tests:'bool',privacy:'bool',distribution:'bool'},
+ 'plugin-roi-calculator':{monthlyRuns:'number',manualMinutes:'number',automatedMinutes:'number',hourlyValue:'number',buildCost:'number',monthlyCost:'number',adoption:'number'}
 };
 function record(v:unknown):v is Record<string,unknown>{return typeof v==='object' && v!==null && !Array.isArray(v)}
 function check(v:unknown,shape:Shape,path:string,errors:string[]):void {
@@ -24,10 +26,11 @@ function check(v:unknown,shape:Shape,path:string,errors:string[]):void {
   else if('array' in rule){if(!Array.isArray(x)||x.length<1||x.length>50) errors.push(p+' must contain 1–50 cases.');else x.forEach((item,i)=>check(item,rule.array,p+'['+i+']',errors));}
  }
 }
-export function validateData<K extends ToolId>(kind:K,data:unknown):Validation {
+export function validateData<K extends ToolId>(kind:K,data:unknown,draft=false):Validation {
  const errors:string[]=[]; check(data,shapes[kind],'data',errors);
  if(!errors.length && new TextEncoder().encode(JSON.stringify({schemaVersion:CONTRACT_VERSION,kind,data})).length>256000) errors.push('Document exceeds the 256 KB limit.');
- if(!errors.length && kind==='plugin-testing-lab'){
+ if(!errors.length && kind==='plugin-roi-calculator' && (data as ToolData['plugin-roi-calculator']).adoption>100) errors.push('Adoption must be 0–100%.');
+ if(!draft && !errors.length && kind==='plugin-testing-lab'){
   const cases=(data as ToolData['plugin-testing-lab']).cases;
   if(cases.some(c=>!c.id.trim()) || new Set(cases.map(c=>c.id)).size!==cases.length) errors.push('Case IDs must be nonempty and unique.');
   if(cases.some(c=>c.status!=='not-run'&&!c.actual.trim())) errors.push('Record actual results before marking a case pass or fail.');

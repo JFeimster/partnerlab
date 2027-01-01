@@ -1,0 +1,20 @@
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const ts=require('typescript');
+require.extensions['.ts']=(module,filename)=>module._compile(ts.transpileModule(fs.readFileSync(filename,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,filename);
+const {calculateROI}=require('../../tools/plugin-roi-calculator/engine.ts');
+const {assessReadiness}=require('../../tools/plugin-readiness-assessment/engine.ts');
+const {createProject,parseProject,encodeProject,changeTool,reviewStage,applyDiscovery,applyArchitecture,applyBuilderSkill,stageIssues}=require('../../studio/project-state/project.ts');
+const {projectPackage}=require('../../core/generators/development-packages/project.ts');
+const {initial}=require('../../components/tools/workbench-data.ts');
+const {validateData}=require('../../core/validators/contracts.ts');
+test('ROI math, adoption bounds, negative and zero benefit',()=>{
+ const v={monthlyRuns:100,manualMinutes:30,automatedMinutes:6,hourlyValue:50,buildCost:1000,monthlyCost:100,adoption:50};
+ const r=calculateROI(v);assert.equal(r.hours,20);assert.equal(r.net,900);assert.equal(r.year,9800);assert.equal(r.payback,1000/900);
+ assert.equal(calculateROI({...v,adoption:0}).payback,null);assert.ok(calculateROI({...v,automatedMinutes:60}).net<0);assert.throws(()=>calculateROI({...v,adoption:101}));assert.equal(validateData('plugin-roi-calculator',{...v,adoption:101}).valid,false);
+});
+test('readiness is weighted, self-reported, not approval',()=>{const v=initial['plugin-readiness-assessment'];assert.equal(assessReadiness(v).score,0);const all=Object.fromEntries(Object.keys(v).map(k=>[k,true]));assert.equal(assessReadiness(all).score,100);assert.equal(assessReadiness({...all,permissions:false}).score,80);assert.match(assessReadiness(all).scope,/not platform approval/);});
+test('strict versioned project import and drafts',()=>{let p=createProject('test-1');assert.deepEqual(parseProject(encodeProject(p)),p);assert.throws(()=>parseProject('{bad'));assert.throws(()=>parseProject(JSON.stringify({...p,extra:true})));assert.throws(()=>parseProject(JSON.stringify({...p,schemaVersion:'9'})));assert.throws(()=>parseProject(' '.repeat(1000001)));assert.throws(()=>parseProject(JSON.stringify({...p,data:{...p.data,evil:{}}})));assert.throws(()=>reviewStage(p,'discover'));p.data['plugin-testing-lab'].cases[0].status='pass';assert.doesNotThrow(()=>encodeProject(p));assert.ok(stageIssues(p,'validate').length);});
+test('handoffs, staged review invalidation and portable ZIP contents',()=>{let p=createProject('test-2');p=changeTool(p,'plugin-idea-validator',initial['plugin-idea-validator']);p=reviewStage(p,'discover');p=changeTool(p,'plugin-architecture-advisor',initial['plugin-architecture-advisor']);p=reviewStage(p,'design');p=changeTool(p,'interactive-plugin-builder',initial['interactive-plugin-builder']);p=applyDiscovery(p);p=applyArchitecture(p);p=applyBuilderSkill(p);p=reviewStage(p,'build');assert.deepEqual(p.reviewed,['discover','design','build']);const files=projectPackage(p);assert.equal(JSON.parse(files['workspace.json']).id,p.id);assert.ok(files['skills/workflow/SKILL.md']);assert.ok(files['ROI-ESTIMATE.md']);assert.ok(files['TEST-RESULTS.md']);assert.match(files['WORKSPACE-STATUS.md'],/not an installed plugin/);const {zipSync,unzipSync,strToU8,strFromU8}=require('fflate');const zip=zipSync(Object.fromEntries(Object.entries(files).map(([k,v])=>[k,strToU8(v)])));assert.equal(strFromU8(unzipSync(zip)['workspace.json']),files['workspace.json']);p=changeTool(p,'plugin-idea-validator',{...initial['plugin-idea-validator'],purpose:'Changed'});assert.deepEqual(p.reviewed,[]);});
+test('workflow registry agrees with project-stage tool mapping',()=>{const {STAGES,STAGE_TOOLS}=require('../../studio/project-state/project.ts');const workflows=require('../../registry/workflows.json');assert.deepEqual(workflows.find(w=>w.id==='pluginlab-project').stages,STAGES.map(id=>({id,tools:STAGE_TOOLS[id]})));});

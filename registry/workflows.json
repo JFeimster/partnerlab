@@ -1,1 +1,41 @@
-[]
+[
+  {
+    "id": "pluginlab-project",
+    "collection": "pluginlab",
+    "schemaVersion": "1.0.0",
+    "route": "/studio/",
+    "stages": [
+      {
+        "id": "discover",
+        "tools": [
+          "plugin-idea-validator",
+          "plugin-roi-calculator"
+        ]
+      },
+      {
+        "id": "design",
+        "tools": [
+          "plugin-architecture-advisor"
+        ]
+      },
+      {
+        "id": "build",
+        "tools": [
+          "interactive-plugin-builder",
+          "skill-md-generator"
+        ]
+      },
+      {
+        "id": "validate",
+        "tools": [
+          "plugin-testing-lab",
+          "plugin-readiness-assessment"
+        ]
+      },
+      {
+        "id": "distribute",
+        "tools": []
+      }
+    ]
+  }
+]

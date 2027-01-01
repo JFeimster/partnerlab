@@ -25,7 +25,7 @@ const server=http.createServer((req,res)=>{
   const context=await browser.newContext({acceptDownloads:true,viewport:{width:940,height:1200}});
   const page=await context.newPage();const errors=[];
   page.on('pageerror',e=>errors.push(e.message));
-  const ids=['plugin-idea-validator','plugin-architecture-advisor','interactive-plugin-builder','skill-md-generator','plugin-testing-lab'];
+  const ids=['plugin-idea-validator','plugin-architecture-advisor','interactive-plugin-builder','skill-md-generator','plugin-testing-lab','plugin-readiness-assessment','plugin-roi-calculator'];
   for(const mode of ['tools','embed','widget'])for(const id of ids){
    const response=await page.goto(base+'/'+mode+'/'+id+'/');
    assert.equal(response.status(),200,mode+'/'+id);
@@ -67,11 +67,24 @@ const server=http.createServer((req,res)=>{
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'Mobile page overflows horizontally');
   await page.getByLabel('Workflow purpose').fill('');
   assert.match(await page.locator('.preview').innerText(),/Purpose or audience is undefined/);
-  await page.goto(base+'/tools/plugin-roi-calculator/');
+  await page.goto(base+'/tools/plugin-template-library/');
   await page.getByText('Planned preview. This tool is not operational yet.').waitFor();
   assert.equal(await page.locator('.workbench').count(),0);
+  await page.goto(base+'/studio/');
+  await page.getByRole('button',{name:'New project',exact:true}).click();
+  await page.getByLabel('Project name').fill('Browser persistence test');
+  await page.getByLabel('Workflow purpose').fill('Review invoices');
+  await page.reload();
+  await page.getByLabel('Project name').waitFor();
+  assert.equal(await page.getByLabel('Project name').inputValue(),'Browser persistence test');
+  assert.equal(await page.getByLabel('Workflow purpose').inputValue(),'Review invoices');
+  const projectDownload=page.waitForEvent('download');await page.getByRole('button',{name:'Export project JSON'}).click();
+  const saved=await projectDownload;const savedPath=await saved.path();
+  await page.getByLabel('Import project JSON').setInputFiles({name:'project.json',mimeType:'application/json',buffer:fs.readFileSync(savedPath)});
+  await page.getByText('Imported as a separate project.',{exact:false}).waitFor();
+  await page.getByRole('button',{name:'Saved projects (2)',exact:true}).waitFor();
   assert.deepEqual(errors,[]);
-  console.log('Passed 15 active route checks, downloads, JSON round trips, decision and validation interactions, mobile layout, and planned preview.');
+  console.log('Passed 21 active route checks, downloads, JSON round trips, decision and validation interactions, mobile layout, and planned preview.');
  }finally{if(browser)await browser.close();server.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;server.close();});
 

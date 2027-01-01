@@ -78,8 +78,11 @@
     "icon": "check",
     "phase": "02",
     "collection": "pluginlab",
-    "status": "planned",
-    "resourceIds": []
+    "status": "active",
+    "resourceIds": [
+      "article",
+      "video"
+    ]
   },
   {
     "slug": "plugin-roi-calculator",
@@ -89,8 +92,11 @@
     "icon": "chart",
     "phase": "02",
     "collection": "pluginlab",
-    "status": "planned",
-    "resourceIds": []
+    "status": "active",
+    "resourceIds": [
+      "article",
+      "video"
+    ]
   },
   {
     "slug": "plugin-template-library",
